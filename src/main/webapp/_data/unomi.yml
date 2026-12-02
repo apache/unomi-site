@@ -13,9 +13,9 @@ next:
     version: 4.0.1-SNAPSHOT
 previous:
   stable:
-    version: 3.1.0
-    date: 2026-11-19
-    jira_version_id: "12357799"
+    version: 3.1.1
+    date: 2026-12-02
+    jira_version_id: "12357868"
 branch:
   version: master
 doc:
