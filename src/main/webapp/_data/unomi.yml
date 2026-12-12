@@ -25,6 +25,8 @@ manual:
   published_stable: "https://unomi.apache.org/manual/4_0_x/index.html"
   published_latest: "https://unomi.apache.org/manual/latest/index.html"
   whats_new: "https://unomi.apache.org/manual/latest/index.html#_whats_new_4_0"
+  whats_new_401: "https://unomi.apache.org/manual/latest/index.html#_whats_new_4_0_1"
+  upgrade_401: "https://unomi.apache.org/manual/latest/index.html#_upgrade_from_4_0_0_to_4_0_1"
   quick_start: "https://unomi.apache.org/manual/latest/index.html#_five_minutes_quickstart"
   multitenancy: "https://unomi.apache.org/manual/latest/index.html#_multitenancy"
   v2_compat: "https://unomi.apache.org/manual/latest/index.html#_v2_compatibility_mode"

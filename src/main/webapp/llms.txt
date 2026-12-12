@@ -61,6 +61,7 @@ Blog: https://unomi.apache.org/blog/
 - Multi-tenancy: https://unomi.apache.org/blog/unomi-4-multitenancy.html
 - AI agents: https://unomi.apache.org/blog/unomi-4-ai-agents.html
 - Migrate from 3.x to 4.0 (2.7 is the longer path): https://unomi.apache.org/blog/migrating-to-unomi-4.html
+- Upgrade from 4.0.0 to 4.0.1 (patch checklist; 4.0.0 stays the download until release): https://unomi.apache.org/blog/upgrading-to-unomi-4-0-1.html
 
 ## Getting Started (Unomi 4.0)
 

@@ -1,0 +1,51 @@
+---
+title: Upgrading from Unomi 4.0.0 to 4.0.1
+description: "What to check when you move from Apache Unomi 4.0.0 to 4.0.1. Groovy 6, GraphQL settings, tenant ids, and the new platform pins. 4.0.0 remains the current download until 4.0.1 is released."
+keywords: "Unomi 4.0.1 upgrade, Groovy 6, Karaf 4.4.13, Unomi GraphQL"
+layout: default
+date: 2026-12-12 08:00:00 +0000
+---
+
+<section class="page-header">
+    <div class="container">
+        <p class="section-label text-hero-label">Unomi 4.0.1 &middot; Upgrade</p>
+        <h1>Upgrading from Unomi 4.0.0 to 4.0.1</h1>
+        <p class="lead">A short checklist for the next patch on the Unomi 4 line. The download page still offers 4.0.0 until 4.0.1 is released.</p>
+        {% if page.date %}
+        <p class="small text-muted mt-2 mb-0">
+            <time datetime="{{ page.date | date_to_xmlschema }}">Published {{ page.date | date: "%B %d, %Y at %H:%M UTC" }}</time>
+        </p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container col-lg-8">
+        <p>Unomi 4.0.1 keeps the 4.0.0 runtime: Java 17, Karaf 4.4, Elasticsearch 9, and OpenSearch 3. Keep the same search cluster and the data already stored there. Replace the Unomi installation and restart. This patch has no <code>unomi:migrate</code> step.</p>
+        <p>The same notes are in the manual, under <a href="{{ site.data.unomi.manual.whats_new_401 }}">What&rsquo;s new in 4.0.1</a> and <a href="{{ site.data.unomi.manual.upgrade_401 }}">Upgrading from 4.0.0 to 4.0.1</a>, once that manual is published from master. Tracker: <a href="https://issues.apache.org/jira/browse/UNOMI-1085">UNOMI-1085</a>.</p>
+
+        <h2 class="h4 mt-4 mb-3">What to check</h2>
+        <ul>
+            <li><strong>Custom Groovy actions.</strong> Groovy moves from 4.0.28 to 6.0.1. Groovy 6 needs Java 17, which Unomi 4 already requires. Run each custom action after the upgrade (<a href="https://issues.apache.org/jira/browse/UNOMI-1083">UNOMI-1083</a>).</li>
+            <li><strong>GraphQL with a tenant public API key.</strong> That access is a setting, and the default is off. Set <code>org.apache.unomi.graphql.public.api.key.access.enabled</code> (environment variable <code>UNOMI_GRAPHQL_PUBLIC_API_KEY_ACCESS_ENABLED</code>) to <code>true</code> when a client should keep using the public key (<a href="https://issues.apache.org/jira/browse/UNOMI-1074">UNOMI-1074</a>).</li>
+            <li><strong>GraphQL page size.</strong> <code>first</code>, <code>last</code>, and <code>count</code> on <code>cdp_lastEvents</code> must be from 0 to 1000. A size outside that range is refused. <code>after</code> and <code>before</code> are integer positions (<a href="https://issues.apache.org/jira/browse/UNOMI-1075">UNOMI-1075</a>).</li>
+            <li><strong>GraphQL values.</strong> A value in a filter, and an identifier, is compared as the text you send (<a href="https://issues.apache.org/jira/browse/UNOMI-1078">UNOMI-1078</a>). An event subscription stays on the tenant and the connection that opened it, and it ends when that connection ends (<a href="https://issues.apache.org/jira/browse/UNOMI-1077">UNOMI-1077</a>).</li>
+            <li><strong>Tenant ids.</strong> A tenant id cannot be another tenant&rsquo;s id followed by an underscore and more characters. With a tenant <code>acme</code>, <code>acme_eu</code> is refused and <code>acme-eu</code> is accepted. If two such tenants already exist, Unomi logs a warning that names them (<a href="https://issues.apache.org/jira/browse/UNOMI-1076">UNOMI-1076</a>).</li>
+            <li><strong>Lookups.</strong> An identifier passed into a profile, event, segment, or similar lookup is compared as the text you send (<a href="https://issues.apache.org/jira/browse/UNOMI-1080">UNOMI-1080</a>).</li>
+            <li><strong>Past event conditions.</strong> The set of profile ids stays within <code>maximumIdsQueryCount</code> (default 5000). Above that limit Unomi writes a warning and does not build a larger set. Raise <code>org.apache.unomi.elasticsearch.maximumIdsQueryCount</code> or <code>org.apache.unomi.opensearch.maximumIdsQueryCount</code> when a condition needs more profiles (<a href="https://issues.apache.org/jira/browse/UNOMI-1086">UNOMI-1086</a>).</li>
+            <li><strong>Browser and device properties.</strong> Detection uses Yauaa 8.3.0. A newer detector can classify some user agents differently (<a href="https://issues.apache.org/jira/browse/UNOMI-1081">UNOMI-1081</a>).</li>
+        </ul>
+
+        <h2 class="h4 mt-5 mb-3">Platform pins</h2>
+        <p>Apache Karaf moves from 4.4.12 to <strong>4.4.13</strong>. Jackson is <strong>2.22.4</strong>. Apache CXF is <strong>3.6.13</strong>. The Elasticsearch Java client is <strong>9.5.7</strong> and the OpenSearch Java client is <strong>3.11.0</strong>. The search servers stay on the 4.0.0 pins: Elasticsearch <strong>9.4.3</strong> and OpenSearch <strong>3.7.0</strong>. The client version does not have to match the server.</p>
+        <p>Other libraries in the patch include jsoup 1.24.1 and Swagger UI 5.36.0, plus build tools and the packages used to build the GraphQL UI and the web tracker. Those bumps do not add a setting. Groovy is the library to re-test.</p>
+        <p>People who build Unomi from source also get a faster integration-test run (<a href="https://issues.apache.org/jira/browse/UNOMI-1082">UNOMI-1082</a>). That change is in the test run, not in the server you deploy.</p>
+
+        <p class="mt-4">
+            <a class="btn btn-primary" href="/download.html">Download 4.0.0</a>
+            <a class="btn btn-outline-primary ms-2" href="{{ site.data.unomi.manual.whats_new_401 }}">Manual: What&rsquo;s new</a>
+            <a class="btn btn-outline-primary ms-2" href="/blog/unomi-4-runtime.html">4.0.0 runtime</a>
+        </p>
+        <p><a href="/blog/">&larr; All posts</a></p>
+    </div>
+</section>
