@@ -252,6 +252,7 @@ Guides: https://unomi.apache.org/get-started.html · https://unomi.apache.org/tu
 - **2026**: Version 3.1.0 released (GraphQL subscription credentials, scripting allow list, matchesRegex limits)
 - **2026**: Version 3.1.1 released (3.1 maintenance line: Apache CXF 3.6.13 and Jackson 2.22.3)
 - **2026**: Version 4.0.0 released (current stable — multi-tenancy, OpenSearch 3.7.0, cluster task scheduler, single-tenant compatibility mode for Unomi 2.x and 3.x clients; Karaf 4.4.12 and Elasticsearch 9.4.3)
+- **2026**: Notes for the 4.0.1 patch (not yet the download): Groovy 6.0.1, GraphQL public-key setting off by default, page size 0–1000, tenant ids that overlap across an underscore are refused, Karaf 4.4.13, Elasticsearch client 9.5.7, OpenSearch client 3.11.0. https://unomi.apache.org/blog/upgrading-to-unomi-4-0-1.html
 
 ## Unomi 4 Blog (UNOMI-932)
 
@@ -261,3 +262,4 @@ Guides: https://unomi.apache.org/get-started.html · https://unomi.apache.org/tu
 - https://unomi.apache.org/blog/unomi-4-multitenancy.html
 - https://unomi.apache.org/blog/unomi-4-ai-agents.html
 - https://unomi.apache.org/blog/migrating-to-unomi-4.html
+- https://unomi.apache.org/blog/upgrading-to-unomi-4-0-1.html

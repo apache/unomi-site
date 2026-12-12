@@ -588,6 +588,16 @@ structured_data: >
                 <h2 class="mb-4">What&rsquo;s New</h2>
 
                 <div class="news-item">
+                    <span class="news-date">2026-12-12</span>
+                    <i class="bi bi-journal-richtext news-icon text-primary"></i>
+                    <div>
+                        <strong class="small">Notes for the Unomi 4.0.1 patch</strong>
+                        <span class="small text-muted">&mdash; What to check when you move from 4.0.0: Groovy 6, GraphQL settings, tenant ids, Karaf 4.4.13, and the search clients. The current download stays 4.0.0 until 4.0.1 is released.</span>
+                        <a href="/blog/upgrading-to-unomi-4-0-1.html" class="news-link">Upgrade notes</a>
+                    </div>
+                </div>
+
+                <div class="news-item">
                     <span class="news-date">{{ site.data.unomi.latest.stable.date }}</span>
                     <i class="bi bi-rocket-takeoff news-icon text-success-var"></i>
                     <div>
@@ -604,7 +614,7 @@ structured_data: >
                     <i class="bi bi-rocket-takeoff news-icon"></i>
                     <div>
                         <strong class="small">Apache Unomi {{ site.data.unomi.previous.stable.version }} released</strong>
-                        <span class="small text-muted">&mdash; GraphQL subscription credentials, scripting allow list, and matchesRegex limits. Current stable is Unomi 4.0.</span>
+                        <span class="small text-muted">&mdash; 3.x maintenance: Apache CXF 3.6.13 and Jackson 2.22.3. Current stable is Unomi 4.0.</span>
                         <a href="/download.html#archives" class="news-link">Archives</a>
                         <a href="https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12319220&version={{ site.data.unomi.previous.stable.jira_version_id }}" target="_blank" rel="noopener" class="news-link">Release notes</a>
                     </div>
